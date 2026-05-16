@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle — Sitios Turísticos de Medellín</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+          --rosa-flor:    #F28DAE;
+          --lila:         #C9A9DD;
+          --verde-hoja:   #7DBF72;
+          --amarillo-sol: #F9E07A;
+          --blanco-petal: #FFF8FB;
+          --texto-oscuro: #3D2C3E;
+          --texto-medio:  #6B4F72;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+          background-color: var(--blanco-petal);
+          background-image:
+            radial-gradient(circle at 10% 20%, rgba(242,141,174,0.10) 0%, transparent 45%),
+            radial-gradient(circle at 85% 70%, rgba(201,169,221,0.12) 0%, transparent 40%);
+          font-family: 'Lato', sans-serif;
+          font-weight: 300;
+          color: var(--texto-oscuro);
+          min-height: 100vh;
+        }
+        .btn-volver {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          margin: 30px 0 0 0;
+          padding: 8px 20px;
+          border: 2px solid var(--rosa-flor);
+          border-radius: 50px;
+          color: var(--rosa-flor);
+          font-family: 'Lato', sans-serif;
+          font-weight: 700;
+          font-size: 0.85rem;
+          text-decoration: none;
+          letter-spacing: 0.5px;
+          transition: background 0.25s, color 0.25s;
+        }
+        .btn-volver:hover { background: var(--rosa-flor); color: #fff; }
+        .hero {
+          position: relative;
+          width: 100%;
+          height: 420px;
+          overflow: hidden;
+          border-radius: 24px;
+          margin: 28px 0 36px;
+          box-shadow: 0 12px 40px rgba(194,130,180,0.22);
+        }
+        .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top, rgba(61,44,62,0.72) 0%, transparent 55%);
+        }
+        .hero-title {
+          position: absolute;
+          bottom: 30px; left: 36px; right: 36px;
+          font-family: 'Playfair Display', serif;
+          font-weight: 700;
+          font-size: clamp(2rem, 5vw, 3.2rem);
+          color: #fff;
+          text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+          line-height: 1.15;
+        }
+        .hero-badge {
+          display: inline-block;
+          background: var(--rosa-flor);
+          color: #fff;
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 1.2px;
+          text-transform: uppercase;
+          padding: 4px 14px;
+          border-radius: 50px;
+          margin-bottom: 10px;
+        }
+        .content-section {
+          background: #fff;
+          border-radius: 20px;
+          padding: 36px 40px;
+          box-shadow: 0 6px 24px rgba(194,130,180,0.12);
+          margin-bottom: 28px;
+        }
+        .section-title {
+          font-family: 'Playfair Display', serif;
+          font-size: 1.4rem;
+          font-weight: 600;
+          color: var(--texto-oscuro);
+          margin-bottom: 16px;
+          padding-bottom: 10px;
+          border-bottom: 3px solid;
+          border-image: linear-gradient(90deg, var(--rosa-flor), var(--lila)) 1;
+        }
+        .descripcion {
+          font-size: 1.05rem;
+          line-height: 1.8;
+          color: var(--texto-medio);
+          font-weight: 400;
+        }
+
+
+   
+        .acciones {
+          display: flex;
+          gap: 14px;
+          margin-top: 24px;
+          flex-wrap: wrap;
+        }
+        .btn-accion {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 13px 26px;
+          border-radius: 50px;
+          font-family: 'Lato', sans-serif;
+          font-weight: 700;
+          font-size: 0.95rem;
+          letter-spacing: 0.3px;
+          cursor: pointer;
+          border: none;
+          transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
+          text-decoration: none;
+        }
+        .btn-accion:hover { transform: translateY(-2px); opacity: 0.92; }
+        .btn-accion:active { transform: scale(0.97); }
+        .btn-guia {
+          background: linear-gradient(135deg, var(--lila), #a07cc5);
+          color: #fff;
+          box-shadow: 0 4px 16px rgba(160,124,197,0.35);
+        }
+        .btn-entrada {
+          background: linear-gradient(135deg, var(--rosa-flor), #e0608a);
+          color: #fff;
+          box-shadow: 0 4px 16px rgba(242,141,174,0.35);
+        }
+        .btn-accion span.icono { font-size: 1.15rem; }
+
+
+     
+        .modal-fondo {
+          display: none;
+          position: fixed;
+          inset: 0;
+          background: rgba(61,44,62,0.55);
+          z-index: 1000;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+        }
+        .modal-fondo.activo { display: flex; }
+        .modal-caja {
+          background: #fff;
+          border-radius: 24px;
+          padding: 40px;
+          max-width: 480px;
+          width: 100%;
+          box-shadow: 0 20px 60px rgba(61,44,62,0.25);
+          position: relative;
+          animation: popIn 0.3s cubic-bezier(.23,1.1,.58,1) both;
+        }
+        @keyframes popIn {
+          from { opacity: 0; transform: scale(0.88) translateY(20px); }
+          to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-cerrar {
+          position: absolute;
+          top: 16px; right: 20px;
+          background: none;
+          border: none;
+          font-size: 1.5rem;
+          cursor: pointer;
+          color: var(--texto-medio);
+          line-height: 1;
+        }
+        .modal-icono {
+          font-size: 2.4rem;
+          margin-bottom: 12px;
+          display: block;
+        }
+        .modal-titulo {
+          font-family: 'Playfair Display', serif;
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--texto-oscuro);
+          margin-bottom: 6px;
+        }
+        .modal-sub {
+          font-size: 0.9rem;
+          color: var(--texto-medio);
+          margin-bottom: 24px;
+          line-height: 1.5;
+        }
+        .modal-caja label {
+          display: block;
+          font-size: 0.8rem;
+          font-weight: 700;
+          letter-spacing: 0.7px;
+          text-transform: uppercase;
+          color: var(--rosa-flor);
+          margin-bottom: 5px;
+          margin-top: 14px;
+        }
+        .modal-caja input,
+        .modal-caja select {
+          width: 100%;
+          padding: 10px 14px;
+          border: 1.5px solid #e8d5f0;
+          border-radius: 10px;
+          font-family: 'Lato', sans-serif;
+          font-size: 0.95rem;
+          color: var(--texto-oscuro);
+          background: var(--blanco-petal);
+          outline: none;
+          transition: border-color 0.2s;
+        }
+        .modal-caja input:focus,
+        .modal-caja select:focus { border-color: var(--lila); }
+        .btn-enviar {
+          width: 100%;
+          margin-top: 22px;
+          padding: 13px;
+          border: none;
+          border-radius: 50px;
+          font-family: 'Lato', sans-serif;
+          font-weight: 700;
+          font-size: 1rem;
+          cursor: pointer;
+          color: #fff;
+          transition: opacity 0.2s, transform 0.2s;
+        }
+        .btn-enviar:hover { opacity: 0.88; transform: translateY(-1px); }
+        .btn-enviar-guia    { background: linear-gradient(135deg, var(--lila), #a07cc5); }
+        .btn-enviar-entrada { background: linear-gradient(135deg, var(--rosa-flor), #e0608a); }
+
+
+       
+        .confirmacion {
+          display: none;
+          text-align: center;
+          padding: 10px 0;
+        }
+        .confirmacion.activo { display: block; }
+        .confirmacion .check { font-size: 3rem; margin-bottom: 12px; }
+        .confirmacion p { color: var(--texto-medio); font-size: 0.95rem; line-height: 1.6; }
+
+
+       
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 8px; }
+        .info-item { display: flex; align-items: flex-start; gap: 12px; background: var(--blanco-petal); border-radius: 14px; padding: 14px 16px; }
+        .info-icon { font-size: 1.4rem; line-height: 1; flex-shrink: 0; }
+        .info-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--rosa-flor); margin-bottom: 2px; }
+        .info-value { font-size: 0.95rem; font-weight: 400; color: var(--texto-oscuro); line-height: 1.4; }
+        .tips-list { list-style: none; padding: 0; margin: 0; }
+        .tips-list li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px dashed rgba(201,169,221,0.4); font-size: 0.95rem; color: var(--texto-medio); line-height: 1.55; }
+        .tips-list li:last-child { border-bottom: none; }
+        .tips-list li::before { content: '🌸'; font-size: 0.9rem; flex-shrink: 0; margin-top: 2px; }
+        .map-frame { width: 100%; height: 300px; border: none; border-radius: 16px; display: block; }
+
+
+        footer { background: linear-gradient(135deg, var(--rosa-flor) 0%, var(--lila) 50%, var(--verde-hoja) 100%); color: #fff; text-align: center; padding: 28px 20px; margin-top: 50px; font-family: 'Lato', sans-serif; font-weight: 300; font-size: 0.95rem; }
+        footer p { margin: 0; }
+        .not-found { text-align: center; padding: 80px 20px; color: var(--texto-medio); }
+        .not-found h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 16px; }
+
+
+        @media (max-width: 768px) {
+          .hero { height: 280px; }
+          .hero-title { font-size: 1.6rem; left: 20px; right: 20px; bottom: 20px; }
+          .content-section { padding: 24px 20px; }
+          .acciones { flex-direction: column; }
+          .btn-accion { justify-content: center; }
+        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-up { animation: fadeUp 0.55s ease both; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+
+
+<div class="container">
+    <a class="btn-volver" href="index.html">← Volver al inicio</a>
+    <div id="contenido"></div>
+</div>
+
+
+<!-- Modal Guía -->
+<div class="modal-fondo" id="modalGuia">
+    <div class="modal-caja">
+        <button class="modal-cerrar" onclick="cerrarModal('modalGuia')">✕</button>
+        <div id="formGuia">
+            <span class="modal-icono">🧭</span>
+            <div class="modal-titulo">Solicitar un guía</div>
+            <div class="modal-sub">Completa el formulario y un guía local te contactará para confirmar el recorrido.</div>
+            <label>Tu nombre</label>
+            <input type="text" id="guia-nombre" placeholder="Ej: Carlos Gómez">
+            <label>Correo electrónico</label>
+            <input type="email" id="guia-email" placeholder="correo@ejemplo.com">
+            <label>Fecha del recorrido</label>
+            <input type="date" id="guia-fecha">
+            <label>Idioma preferido</label>
+            <select id="guia-idioma">
+                <option value="">Selecciona un idioma</option>
+                <option>Español</option>
+                <option>Inglés</option>
+                <option>Portugués</option>
+                <option>Francés</option>
+            </select>
+            <button class="btn-enviar btn-enviar-guia" onclick="enviarFormulario('guia')">🧭 Solicitar guía</button>
+        </div>
+        <div class="confirmacion" id="confirmGuia">
+            <div class="check">✅</div>
+            <div class="modal-titulo">¡Solicitud enviada!</div>
+            <p>Un guía local se pondrá en contacto contigo en las próximas 24 horas para confirmar tu recorrido.</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal-fondo" id="modalEntrada">
+    <div class="modal-caja">
+        <button class="modal-cerrar" onclick="cerrarModal('modalEntrada')">✕</button>
+        <div id="formEntrada">
+            <span class="modal-icono">🎟️</span>
+            <div class="modal-titulo">Comprar entrada</div>
+            <div class="modal-sub">Reserva tu entrada con anticipación y evita filas en la visita.</div>
+            <label>Tu nombre</label>
+            <input type="text" id="entrada-nombre" placeholder="Ej: María López">
+            <label>Correo electrónico</label>
+            <input type="email" id="entrada-email" placeholder="correo@ejemplo.com">
+            <label>Fecha de visita</label>
+            <input type="date" id="entrada-fecha">
+            <label>Número de personas</label>
+            <select id="entrada-personas">
+                <option value="">Selecciona</option>
+                <option>1 persona</option>
+                <option>2 personas</option>
+                <option>3 personas</option>
+                <option>4 personas</option>
+                <option>5 o más personas</option>
+            </select>
+            <button class="btn-enviar btn-enviar-entrada" onclick="enviarFormulario('entrada')">🎟️ Confirmar reserva</button>
+        </div>
+        <div class="confirmacion" id="confirmEntrada">
+            <div class="check">✅</div>
+            <div class="modal-titulo">¡Reserva confirmada!</div>
+            <p>Recibirás un correo de confirmación con los detalles de tu entrada. ¡Disfruta tu visita!</p>
+        </div>
+    </div>
+</div>
+
+
+<footer>
+    <p>🌴 Sitios Turísticos de Medellín - 2026</p>
+</footer>
+
+
+<script>
+const sitios = {
+  "pueblito-paisa": {
+    nombre: "Pueblito Paisa",
+    categoria: "Cultura & Historia",
+    imagen: "https://cdn.colombia.com/sdi/2013/12/04/cerro-nutibara-y-pueblito-paisa-797390.jpg",
+    descripcion: "El Pueblito Paisa es una réplica a escala de un típico pueblo antioqueño del siglo XIX, construida en la cima del Cerro Nutibara. Cuenta con iglesia, alcaldía, tiendas y casas coloridas que recrean fielmente la arquitectura y el ambiente de los pueblos de la región. Desde sus miradores se obtiene una de las vistas más completas y hermosas de toda la ciudad de Medellín, especialmente al atardecer cuando las luces comienzan a encenderse en el valle.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Cerro Nutibara, Medellín" },
+      { icon: "🕐", label: "Horario", value: "Lun–Dom: 8 am – 6 pm" },
+      { icon: "💰", label: "Entrada", value: "Gratuita" },
+      { icon: "🚌", label: "Cómo llegar", value: "Bus hacia Nutibara o taxi" }
+    ],
+    tips: [
+      "Visita al atardecer para disfrutar la vista panorámica con las luces de la ciudad encendiéndose.",
+      "El acceso en transporte público es sencillo; varios buses pasan por los alrededores del cerro.",
+      "Hay pequeñas tiendas artesanales dentro del pueblito donde puedes comprar souvenirs típicos.",
+      "Los fines de semana suele haber presentaciones folclóricas y culturales."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5897!3d6.2389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4428dc8bef0001%3A0x1!2sPueblito+Paisa!5e0!3m2!1ses!2sco!4v1"
+  },
+  "plaza-botero": {
+    nombre: "Plaza Botero",
+    categoria: "Arte & Escultura",
+    imagen: "https://blog.redbus.co/wp-content/uploads/2025/03/Proyecto-nuevo-2025-03-19T151033.246.jpg",
+    descripcion: "La Plaza Botero es uno de los espacios públicos más icónicos de Medellín y de Colombia. Alberga 23 esculturas monumentales donadas por el maestro Fernando Botero, el artista colombiano más reconocido internacionalmente. Sus figuras de formas voluminosas y redondeadas invitan a la reflexión y al juego; es habitual ver turistas y locales posando junto a ellas. La plaza se ubica en el corazón del centro histórico de la ciudad, justo frente al Museo de Antioquia.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Centro histórico, Medellín" },
+      { icon: "🕐", label: "Horario", value: "Abierta las 24 horas" },
+      { icon: "💰", label: "Entrada", value: "Gratuita" },
+      { icon: "🚇", label: "Cómo llegar", value: "Metro: estación Parque Berrío" }
+    ],
+    tips: [
+      "Combina la visita con el Museo de Antioquia, que está justo al lado y tiene más obras de Botero.",
+      "Los domingos el centro se anima con vendedores, músicos y mucho ambiente popular.",
+      "Lleva cuidado con tus pertenencias; es una zona muy concurrida y turística.",
+      "El mejor momento para fotografías es temprano en la mañana, cuando hay menos personas."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5644!3d6.2518!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4428f0!2sPlaza+Botero!5e0!3m2!1ses!2sco!4v1"
+  },
+  "comuna-13": {
+    nombre: "Comuna 13",
+    categoria: "Transformación Social & Arte Urbano",
+    imagen: "https://medellin-tours.com/wp-content/uploads/2025/12/colorful-street-in-comuna-13-in-medellin.jpg",
+    descripcion: "La Comuna 13 es hoy uno de los destinos turísticos más visitados de Colombia y símbolo mundial de resiliencia y transformación. Lo que fue uno de los barrios más violentos de Medellín en los años 90 se convirtió, gracias al arte, la cultura y la inversión social, en un vibrante espacio lleno de murales, grafitis, música en vivo y escaleras eléctricas al aire libre —las primeras de América Latina en un barrio residencial—. Sus calles cuentan la historia de la comunidad con colores y pinceladas llenas de vida.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Barrio San Javier, Medellín" },
+      { icon: "🕐", label: "Horario", value: "Recomendado: 9 am – 5 pm" },
+      { icon: "💰", label: "Entrada", value: "Gratuita (tours opcionales)" },
+      { icon: "🚇", label: "Cómo llegar", value: "Metro + Metro Cable Línea J" }
+    ],
+    tips: [
+      "Haz el recorrido con un guía local para entender mejor la historia y el significado de los murales.",
+      "Prueba los jugos naturales y la comida típica que ofrecen los emprendedores del barrio.",
+      "Las escaleras eléctricas son gratuitas y la vista desde arriba del barrio es espectacular.",
+      "Evita visitar de noche si es tu primera vez; de día es completamente seguro y muy animado.",
+      "Los artistas locales venden artesanías y cuadros; apoya la economía del barrio comprando directo."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.6064!3d6.2406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e44283c!2sComuna+13!5e0!3m2!1ses!2sco!4v1"
+  },
+  "parque-arvi": {
+    nombre: "Parque Arví",
+    categoria: "Naturaleza & Ecoturismo",
+    imagen: "https://www.metrodemedellin.gov.co/hubfs/Metro%20arvi.webp",
+    descripcion: "El Parque Arví es una extensa reserva natural de más de 1.700 hectáreas ubicada en las montañas al oriente de Medellín, en el corregimiento de Santa Elena. Es un pulmón verde que alberga una gran biodiversidad: bosques nativos, ríos, cascadas y más de 300 especies de aves. Ideal para senderismo, ciclismo de montaña, picnic en familia y observación de naturaleza. Se llega de manera única y emocionante en el Metrocable Línea L, con vistas impresionantes de la ciudad.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Santa Elena, Medellín" },
+      { icon: "🕐", label: "Horario", value: "Mar–Dom: 9 am – 5 pm" },
+      { icon: "💰", label: "Entrada", value: "Tarifa del cable + entrada al parque" },
+      { icon: "🚡", label: "Cómo llegar", value: "Metro hasta Acevedo + Cable Línea K y L" }
+    ],
+    tips: [
+      "Lleva ropa abrigada; la temperatura en las montañas puede ser entre 10 y 17 °C.",
+      "Compra los tiquetes del cable en la app del Metro para evitar filas los fines de semana.",
+      "Dentro del parque hay mercados campesinos donde comprar productos frescos y artesanías.",
+      "Los senderos están bien señalizados; el de la Cascada del Indio es uno de los favoritos.",
+      "Lleva snacks y agua, aunque también hay restaurantes y cafeterías dentro del parque."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15865.0!2d-75.5105!3d6.2899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4429b0!2sParque+Arv%C3%AD!5e0!3m2!1ses!2sco!4v1"
+  },
+  "jardin-botanico": {
+    nombre: "Jardín Botánico",
+    categoria: "Naturaleza & Cultura",
+    imagen: "https://visitarmedellin.com/wp-content/uploads/2022/10/Portada-Jardin-Botanico.jpg",
+    descripcion: "El Jardín Botánico Joaquín Antonio Uribe de Medellín es un oasis verde de 14 hectáreas en pleno corazón de la ciudad. Fundado en 1972, alberga más de 4.500 especies vegetales entre árboles, orquídeas, palmas y plantas tropicales. Su joya arquitectónica es el Orquideorama, una estructura biomimética que imita flores de madera. Es espacio de descanso, educación ambiental, eventos culturales y uno de los favoritos de los medellinenses para pasar un domingo tranquilo.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "El Chagualo, Medellín" },
+      { icon: "🕐", label: "Horario", value: "Lun–Dom: 8 am – 5:30 pm" },
+      { icon: "💰", label: "Entrada", value: "Gratuita" },
+      { icon: "🚇", label: "Cómo llegar", value: "Metro: estación Universidad" }
+    ],
+    tips: [
+      "El Orquideorama vale la pena buscarlo; es una obra de arquitectura premiada internacionalmente.",
+      "Los domingos hay conciertos al aire libre y actividades familiares gratuitas.",
+      "Lleva una manta para hacer picnic bajo los árboles; es una experiencia muy relajante.",
+      "Las temporadas de floración de orquídeas (generalmente abr-may y oct-nov) son especialmente hermosas."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5671!3d6.2690!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e44282d!2sJard%C3%ADn+Bot%C3%A1nico+de+Medell%C3%ADn!5e0!3m2!1ses!2sco!4v1"
+  },
+  "parque-explora": {
+    nombre: "Parque Explora",
+    categoria: "Ciencia & Tecnología",
+    imagen: "https://www.triviantes.com/wp-content/uploads/2025/05/Arquitectura-del-Parque-Explora-1-800x600.jpg",
+    descripcion: "Parque Explora es el museo interactivo de ciencia y tecnología más grande de Colombia, inaugurado en 2007 como parte de los Proyectos Urbanos Integrales de Medellín. Con más de 300 experiencias interactivas repartidas en cuatro grandes pabellones, el acuario de agua dulce más grande de Latinoamérica, un vivario, un planetario y un parque de entretenimiento exterior, es el lugar ideal para que niños, jóvenes y adultos descubran el mundo de la ciencia de una manera divertida y práctica.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Cra. 52 #73-75, El Chagualo" },
+      { icon: "🕐", label: "Horario", value: "Mar–Vie: 8 am–5:30 pm | Sáb–Dom: 10 am–6:30 pm" },
+      { icon: "💰", label: "Entrada", value: "Desde $12.000 COP (niños) / $18.000 COP (adultos)" },
+      { icon: "🚇", label: "Cómo llegar", value: "Metro: estación Universidad" }
+    ],
+    tips: [
+      "Compra las entradas en línea para evitar filas, especialmente los fines de semana.",
+      "El Acuario de agua dulce del río Amazonas es uno de los atractivos más impresionantes.",
+      "Dedica al menos 3 horas; hay tanto contenido que en una visita corta no alcanza el tiempo.",
+      "Los lunes el parque está cerrado al público general.",
+      "El planetario ofrece funciones adicionales con costo aparte; reserva tu cupo con anticipación."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5660!3d6.2710!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e442880!2sParque+Explora!5e0!3m2!1ses!2sco!4v1"
+  },
+  "museo-antioquia": {
+    nombre: "Museo de Antioquia",
+    categoria: "Arte & Cultura",
+    imagen: "https://www.centrodemedellin.co/imagenes/imagenesPagina/Cont_52_Museo%20De%20Antioquia/museoaAntppal2.jpg",
+    descripcion: "El Museo de Antioquia es uno de los más importantes y antiguos de Colombia, fundado en 1881. Está ubicado en el Palacio Municipal, un edificio republicano de gran valor patrimonial en el centro de Medellín, frente a la icónica Plaza Botero. Su colección permanente incluye más de 100 obras donadas por Fernando Botero, además de piezas históricas, precolombinas, arqueológicas y artísticas que cuentan la historia de Antioquia y Colombia desde sus orígenes hasta la actualidad.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Cra. 52A #52-43, Centro" },
+      { icon: "🕐", label: "Horario", value: "Lun–Sáb: 10 am–5:30 pm | Dom: 10 am–4 pm" },
+      { icon: "💰", label: "Entrada", value: "Desde $15.000 COP" },
+      { icon: "🚇", label: "Cómo llegar", value: "Metro: estación Parque Berrío" }
+    ],
+    tips: [
+      "La colección de obras de Botero ocupa un piso completo; no te la pierdas.",
+      "Las exposiciones temporales suelen ser de altísimo nivel; consulta la programación antes de ir.",
+      "El edificio en sí es una joya arquitectónica; fíjate en los detalles de su fachada republicana.",
+      "Hay visitas guiadas incluidas en el precio de la entrada; pregunta en recepción por los horarios."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5644!3d6.2518!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4428f0!2sMuseo+de+Antioquia!5e0!3m2!1ses!2sco!4v1"
+  },
+  "pies-descalzos": {
+    nombre: "Parque de los Pies Descalzos",
+    categoria: "Recreación & Bienestar",
+    imagen: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Parque_Pies_Descalzos-Arenal-Medellin.JPG/1280px-Parque_Pies_Descalzos-Arenal-Medellin.JPG",
+    descripcion: "El Parque de los Pies Descalzos es un espacio público urbano de diseño innovador y sensorial ubicado frente a las instalaciones de EPM en el centro de Medellín. Fue concebido para que los visitantes se descalcen y caminen por sus diferentes zonas: arena fina como la playa, jardines zen con bambú, chorros de agua que brotan del suelo, laberintos de piedra y áreas verdes. Es un lugar de pausa y reconexión con la naturaleza en medio del bullicio de la ciudad.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Calle 58 #42-125, Centro" },
+      { icon: "🕐", label: "Horario", value: "Todos los días: 7 am – 7 pm" },
+      { icon: "💰", label: "Entrada", value: "Gratuita" },
+      { icon: "🚇", label: "Cómo llegar", value: "Metro: estación Alpujarra" }
+    ],
+    tips: [
+      "¡Descálzate de verdad! La experiencia táctil de las diferentes superficies es el punto del parque.",
+      "Los chorros de agua en el piso son el favorito de los niños en días calurosos.",
+      "El museo interactivo del agua de EPM está justo al lado y tiene entrada gratuita.",
+      "Ideal para visitar en la mañana cuando hace menos calor y hay menos gente."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5721!3d6.2566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e44281c!2sParque+Pies+Descalzos!5e0!3m2!1ses!2sco!4v1"
+  },
+  "planetario": {
+    nombre: "Planetario de Medellín",
+    categoria: "Astronomía & Ciencia",
+    imagen: "https://viajandox.com.co/uploads/Planetario%20de%20Medell%C3%ADn_1.jpg",
+    descripcion: "El Planetario de Medellín, inaugurado en 1984 y remodelado en 2010, es el espacio de divulgación astronómica más importante de la región. Su cúpula de 18 metros de diámetro alberga un proyector de última tecnología capaz de recrear el cielo estrellado con altísima precisión. Las funciones incluyen viajes virtuales por el sistema solar, exploración de galaxias lejanas y explicaciones sobre fenómenos astronómicos. También ofrece exposiciones, observaciones con telescopios y talleres educativos.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Calle 71 Nº52-20, El Chagualo" },
+      { icon: "🕐", label: "Horario", value: "Mar–Vie: 8 am–5 pm | Sáb–Dom: 10 am–5 pm" },
+      { icon: "💰", label: "Entrada", value: "Desde $8.000 COP" },
+      { icon: "🚇", label: "Cómo llegar", value: "Metro: estación Universidad" }
+    ],
+    tips: [
+      "Reserva tu función con anticipación, especialmente los fines de semana que se agotan rápido.",
+      "Las noches de observación con telescopio, cuando las hay, son una experiencia única.",
+      "Las funciones tienen diferentes temáticas; elige la que más te llame la atención en su web.",
+      "Está a solo 5 minutos a pie del Jardín Botánico; puedes combinar ambas visitas en un mismo día."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5676!3d6.2702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e44282f!2sPlanetario+de+Medell%C3%ADn!5e0!3m2!1ses!2sco!4v1"
+  },
+  "provenza": {
+    nombre: "Provenza",
+    categoria: "Gastronomía & Vida Nocturna",
+    imagen: "https://static.wixstatic.com/media/4116f5_b9d7bdca5d1d44ab98ffbb78b60e75d0~mv2.jpeg/v1/fill/w_980,h_551,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Entrada-provenza-medellin-poblado-night-time-provenza.jpeg",
+    descripcion: "Provenza es el corazón gastronómico y social del barrio El Poblado, el sector más moderno y cosmopolita de Medellín. Esta zona peatonal y arborizada concentra una impresionante variedad de restaurantes de alta cocina, cafés especiales, bares de diseño y tiendas boutique. Es el punto de encuentro favorito de la clase creativa local y de turistas internacionales que buscan lo mejor de la escena culinaria y nocturna medellinense en un ambiente sofisticado pero relajado.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "El Poblado, Medellín" },
+      { icon: "🕐", label: "Horario", value: "Restaurantes desde las 12 pm; bares hasta 3 am" },
+      { icon: "💰", label: "Costo", value: "Desde $20.000 COP por persona" },
+      { icon: "🚇", label: "Cómo llegar", value: "Metro: estación El Poblado + 10 min a pie" }
+    ],
+    tips: [
+      "Reserva mesa en los restaurantes más populares con al menos 2 días de anticipación.",
+      "El café de especialidad de los cafés de la zona es excepcional; prueba un café de origen colombiano.",
+      "Los jueves y viernes por la noche el ambiente es especialmente animado con música en vivo.",
+      "Camina por la zona peatonal de día para descubrir tiendas de diseño y arte local.",
+      "Compara precios; hay opciones para todos los presupuestos aunque la zona tiende a ser más cara."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5696!3d6.2102!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4428a0!2sProvenza+El+Poblado!5e0!3m2!1ses!2sco!4v1"
+  },
+  "museo-castillo": {
+    nombre: "Museo El Castillo",
+    categoria: "Historia & Arquitectura",
+    imagen: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/3a/a6/75/el-castillo-museo-y-jardines.jpg?w=1200&h=-1&s=1",
+    descripcion: "El Museo El Castillo es una de las joyas arquitectónicas e históricas más singulares de Medellín. Construido en la década de 1930 por encargo de la adinerada familia Villa, este castillo de estilo neogótico francés parece sacado de un cuento de hadas europeo. Rodeado de jardines franceses e ingleses de gran belleza, conserva intactos sus muebles originales, colecciones de arte, porcelanas y cristalería. Hoy funciona como museo y escenario de eventos culturales de alta gama.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Calle 9 Sur # 32-269, El Poblado" },
+      { icon: "🕐", label: "Horario", value: "Mar–Sáb: 9 am–5 pm | Dom: 10 am–4 pm" },
+      { icon: "💰", label: "Entrada", value: "Desde $12.000 COP" },
+      { icon: "🚕", label: "Cómo llegar", value: "Taxi o app desde El Poblado (5 min)" }
+    ],
+    tips: [
+      "La visita guiada es muy recomendable; la historia de la familia Villa y el castillo es fascinante.",
+      "Los jardines son perfectos para fotografías; se conservan con gran esmero.",
+      "En diciembre el castillo se decora espectacularmente para la temporada navideña.",
+      "Hay conciertos de música clásica y eventos culturales periódicos; consulta su agenda."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5618!3d6.1988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4428b5!2sMuseo+El+Castillo!5e0!3m2!1ses!2sco!4v1"
+  },
+  "cerro-nutibara": {
+    nombre: "Cerro Nutibara",
+    categoria: "Naturaleza & Miradores",
+    imagen: "https://upload.wikimedia.org/wikipedia/commons/c/ca/Nutibara.jpg",
+    descripcion: "El Cerro Nutibara es uno de los siete cerros tutelares de Medellín y un parque metropolitano de gran importancia para la ciudad. Elevado a 80 metros sobre el nivel del valle, ofrece vistas panorámicas impresionantes de todo Medellín desde sus miradores. En su cima se encuentra el Pueblito Paisa, el Museo de Arte Contemporáneo, un anfiteatro al aire libre y jardines con esculturas. Sus senderos arbolados son muy frecuentados por caminantes y deportistas, especialmente en las mañanas.",
+    info: [
+      { icon: "📍", label: "Ubicación", value: "Calle 28A, Medellín" },
+      { icon: "🕐", label: "Horario", value: "Todos los días: 6 am – 10 pm" },
+      { icon: "💰", label: "Entrada", value: "Gratuita" },
+      { icon: "🚌", label: "Cómo llegar", value: "Bus desde el centro o taxi" }
+    ],
+    tips: [
+      "Madruga para hacer ejercicio en sus senderos; el ambiente matutino es muy agradable.",
+      "El mirador principal ofrece una de las vistas más fotogénicas de Medellín.",
+      "En la cumbre está el Pueblito Paisa; puedes combinar ambas visitas sin problema.",
+      "Hay esculturas y jardines interesantes distribuidos por todo el cerro; da una vuelta completa.",
+      "Los fines de semana hay vendedores de comida típica antioqueña en los alrededores."
+    ],
+    mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.5905!3d6.2395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e442836!2sCerro+Nutibara!5e0!3m2!1ses!2sco!4v1"
+  }
+};
+
+
+
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id');
+const sitio = sitios[id];
+const contenedor = document.getElementById('contenido');
+
+
+if (!sitio) {
+    document.title = 'Sitio no encontrado';
+    contenedor.innerHTML = `
+        <div class="not-found">
+            <h2>😕 Sitio no encontrado</h2>
+            <p>El lugar turístico que buscas no existe en nuestra base de datos.</p>
+            <a class="btn-volver" href="index.html" style="margin-top:24px">← Volver al inicio</a>
+        </div>`;
+} else {
+    document.title = sitio.nombre + ' — Medellín';
+
+
+    const infoHTML = sitio.info.map(item => `
+        <div class="info-item">
+            <span class="info-icon">${item.icon}</span>
+            <div>
+                <div class="info-label">${item.label}</div>
+                <div class="info-value">${item.value}</div>
+            </div>
+        </div>`).join('');
+
+
+    const tipsHTML = sitio.tips.map(tip => `<li>${tip}</li>`).join('');
+
+
+    contenedor.innerHTML = `
+        <div class="hero fade-up">
+            <img src="${sitio.imagen}" alt="${sitio.nombre}">
+            <div class="hero-overlay"></div>
+            <div class="hero-title">
+                <span class="hero-badge">${sitio.categoria}</span><br>
+                ${sitio.nombre}
+            </div>
+        </div>
+
+
+        <div class="content-section fade-up delay-1">
+            <h2 class="section-title">Sobre este lugar</h2>
+            <p class="descripcion">${sitio.descripcion}</p>
+            <div class="acciones">
+                <button class="btn-accion btn-guia" onclick="abrirModal('modalGuia')">
+                    <span class="icono">🧭</span> Solicitar un guía
+                </button>
+                <button class="btn-accion btn-entrada" onclick="abrirModal('modalEntrada')">
+                    <span class="icono">🎟️</span> Comprar entrada
+                </button>
+            </div>
+        </div>
+
+
+        <div class="content-section fade-up delay-2">
+            <h2 class="section-title">Información práctica</h2>
+            <div class="info-grid">${infoHTML}</div>
+        </div>
+
+
+        <div class="content-section fade-up delay-2">
+            <h2 class="section-title">Tips de visita</h2>
+            <ul class="tips-list">${tipsHTML}</ul>
+        </div>
+
+
+        <div class="content-section fade-up delay-3">
+            <h2 class="section-title">Ubicación en el mapa</h2>
+            <iframe class="map-frame"
+                src="${sitio.mapa}"
+                allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Mapa de ${sitio.nombre}">
+            </iframe>
+        </div>
+    `;
+}
+
+
+
+
+function abrirModal(id) {
+    document.getElementById(id).classList.add('activo');
+}
+
+
+function cerrarModal(id) {
+    document.getElementById(id).classList.remove('activo');
+   
+    const modal = document.getElementById(id);
+    modal.querySelectorAll('.confirmacion').forEach(el => el.classList.remove('activo'));
+    modal.querySelectorAll('[id^="form"]').forEach(el => el.style.display = 'block');
+}
+
+
+
+
+
+
+
+
+  function enviarFormulario(tipo) {
+    const formId    = tipo === 'guia' ? 'formGuia'    : 'formEntrada';
+    const confirmId = tipo === 'guia' ? 'confirmGuia' : 'confirmEntrada';
+    const sitioId   = new URLSearchParams(window.location.search).get('id') || '';
+    const nombre    = document.getElementById(tipo + '-nombre')?.value || 'Sin nombre';
+    const email     = document.getElementById(tipo + '-email')?.value  || '';
+    const fecha     = document.getElementById(tipo + '-fecha')?.value  || '';
+    const detalle   = tipo === 'guia'
+      ? (document.getElementById('guia-idioma')?.value   || '')
+      : (document.getElementById('entrada-personas')?.value || '');
+
+
+    const pedido = {
+      tipo, nombre, email,
+      lugar: sitios[sitioId]?.nombre || sitioId,
+      fecha, detalle
+    };
+
+
+    const cola = JSON.parse(localStorage.getItem('medellin_pedidos_nuevos') || '[]');
+    cola.push(pedido);
+    localStorage.setItem('medellin_pedidos_nuevos', JSON.stringify(cola));
+
+
+    document.getElementById(formId).style.display = 'none';
+    document.getElementById(confirmId).classList.add('activo');
+  }
+
+
+
+
+
+
+document.querySelectorAll('.modal-fondo').forEach(fondo => {
+    fondo.addEventListener('click', function(e) {
+        if (e.target === this) cerrarModal(this.id);
+    });
+});
+</script>
+</body>
+</html>

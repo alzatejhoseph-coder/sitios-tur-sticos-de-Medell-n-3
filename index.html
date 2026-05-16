@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitios Turísticos de Medellín</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap');
+        :root {
+          --rosa-flor:    #F28DAE;
+          --rosa-suave:   #FAD4E0;
+          --lila:         #C9A9DD;
+          --lila-claro:   #EDE0F7;
+          --verde-hoja:   #7DBF72;
+          --verde-menta:  #B6E5B0;
+          --amarillo-sol: #F9E07A;
+          --melocoton:    #FBBF8A;
+          --blanco-petal: #FFF8FB;
+          --texto-oscuro: #3D2C3E;
+          --texto-medio:  #6B4F72;
+          --sombra-card:  rgba(194, 130, 180, 0.18);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+          background-color: var(--blanco-petal);
+          background-image:
+            radial-gradient(circle at 10% 20%, rgba(242, 141, 174, 0.12) 0%, transparent 45%),
+            radial-gradient(circle at 85% 70%, rgba(201, 169, 221, 0.15) 0%, transparent 40%),
+            radial-gradient(circle at 50% 95%, rgba(125, 191, 114, 0.10) 0%, transparent 35%);
+          font-family: 'Lato', sans-serif;
+          font-weight: 300;
+          color: var(--texto-oscuro);
+          min-height: 100vh;
+        }
+        h1 {
+          text-align: center;
+          margin: 50px 0 10px;
+          font-family: 'Playfair Display', serif;
+          font-weight: 700;
+          font-size: clamp(2rem, 5vw, 3rem);
+          color: var(--texto-oscuro);
+          letter-spacing: -0.5px;
+          position: relative;
+          display: inline-block;
+          left: 50%;
+          transform: translateX(-50%);      
+        }
+        h1::after {
+          content: '';
+          display: block;
+          margin: 10px auto 0;
+          width: 70px;
+          height: 4px;
+          border-radius: 2px;
+          background: linear-gradient(90deg, var(--rosa-flor), var(--lila), var(--verde-hoja));
+        }
+        .container > h1 + .row { margin-top: 40px; }
+        body::before, body::after {
+          content: '🌸';
+          position: fixed;
+          font-size: 1.6rem;
+          opacity: 0.18;
+          pointer-events: none;
+          animation: flotar 8s ease-in-out infinite alternate;
+        }
+        body::before { top: 8%;  left: 4%;  animation-delay: 0s; }
+        body::after  { top: 15%; right: 5%; animation-delay: 3s; font-size: 1.2rem; }
+        @keyframes flotar {
+          from { transform: translateY(0) rotate(-5deg); }
+          to   { transform: translateY(14px) rotate(5deg); }
+        }
+        .card-link {
+          text-decoration: none;
+          color: inherit;
+          display: block;
+        }
+        .card {
+          margin-bottom: 30px;
+          border: none;
+          border-radius: 20px;
+          overflow: hidden;
+          background: #fff;
+          box-shadow: 0 6px 24px var(--sombra-card);
+          transition: transform 0.35s cubic-bezier(.23,1.1,.58,1), box-shadow 0.35s ease;
+          position: relative;
+          cursor: pointer;
+        }
+        .card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; right: 0;
+          height: 4px;
+          background: linear-gradient(90deg, var(--rosa-flor), var(--lila), var(--amarillo-sol));
+          z-index: 1;
+        }
+        .card:hover {
+          transform: translateY(-8px) scale(1.015);
+          box-shadow: 0 16px 40px rgba(194, 130, 180, 0.28);
+        }
+        .card-overlay {
+          position: absolute;
+          bottom: 0; left: 0; right: 0;
+          background: linear-gradient(to top, rgba(201,169,221,0.85) 0%, transparent 100%);
+          color: #fff;
+          text-align: center;
+          padding: 30px 12px 12px;
+          font-family: 'Lato', sans-serif;
+          font-weight: 700;
+          font-size: 0.88rem;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          pointer-events: none;
+        }
+        .card:hover .card-overlay { opacity: 1; }
+        .card img {
+          height: 220px;
+          width: 100%;
+          object-fit: cover;
+          transition: transform 0.45s ease;
+          display: block;
+        }
+        .card:hover img { transform: scale(1.06); }
+        .card-body {
+          padding: 20px 22px 24px;
+          background: linear-gradient(180deg, #fff 0%, var(--blanco-petal) 100%);
+        }
+        .card-title {
+          font-family: 'Playfair Display', serif;
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: var(--texto-oscuro);
+          margin-bottom: 10px;
+          position: relative;
+          padding-left: 14px;
+        }
+        .card-title::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 5px;
+          height: 70%;
+          border-radius: 3px;
+          background: linear-gradient(180deg, var(--rosa-flor), var(--lila));
+        }
+        .card-text {
+          font-size: 0.92rem;
+          line-height: 1.65;
+          color: var(--texto-medio);
+          font-weight: 400;
+        }
+        .card-body::after {
+          content: '🌷';
+          position: absolute;
+          bottom: 16px;
+          right: 18px;
+          font-size: 1.1rem;
+          opacity: 0.35;
+          transition: opacity 0.3s;
+          pointer-events: none;
+        }
+        .card:hover .card-body::after { opacity: 0.7; }
+        footer {
+          background: linear-gradient(135deg, var(--rosa-flor) 0%, var(--lila) 50%, var(--verde-hoja) 100%);
+          color: #fff;
+          text-align: center;
+          padding: 28px 20px;
+          margin-top: 50px;
+          font-family: 'Lato', sans-serif;
+          font-weight: 300;
+          letter-spacing: 0.5px;
+          font-size: 0.95rem;
+          text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        footer p { margin: 0; }
+        @keyframes aparecer {
+          from { opacity: 0; transform: translateY(28px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .col-md-4 { animation: aparecer 0.6s ease both; }
+        .col-md-4:nth-child(1)  { animation-delay: 0.05s; }
+        .col-md-4:nth-child(2)  { animation-delay: 0.12s; }
+        .col-md-4:nth-child(3)  { animation-delay: 0.19s; }
+        .col-md-4:nth-child(4)  { animation-delay: 0.26s; }
+        .col-md-4:nth-child(5)  { animation-delay: 0.33s; }
+        .col-md-4:nth-child(6)  { animation-delay: 0.40s; }
+        .col-md-4:nth-child(7)  { animation-delay: 0.47s; }
+        .col-md-4:nth-child(8)  { animation-delay: 0.54s; }
+        .col-md-4:nth-child(9)  { animation-delay: 0.61s; }
+        .col-md-4:nth-child(10) { animation-delay: 0.68s; }
+        .col-md-4:nth-child(11) { animation-delay: 0.75s; }
+        .col-md-4:nth-child(12) { animation-delay: 0.82s; }
+        @media (max-width: 768px) {
+          h1 { font-size: 1.8rem; }
+          .card img { height: 180px; }
+          .card-title { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="container">
+    <h1>🌆 Sitios Turísticos de Medellín</h1>
+    <div class="row">
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=pueblito-paisa">
+                <div class="card shadow">
+                    <img src="https://cdn.colombia.com/sdi/2013/12/04/cerro-nutibara-y-pueblito-paisa-797390.jpg" alt="Pueblito Paisa">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Pueblito Paisa</h2>
+                        <p class="card-text">El Pueblito Paisa es una réplica de un pueblo tradicional antioqueño ubicada en el Cerro Nutibara. Desde allí se puede disfrutar de una vista panorámica increíble de Medellín.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=plaza-botero">
+                <div class="card shadow">
+                    <img src="https://blog.redbus.co/wp-content/uploads/2025/03/Proyecto-nuevo-2025-03-19T151033.246.jpg" alt="Plaza Botero">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Plaza Botero</h2>
+                        <p class="card-text">La Plaza Botero es famosa por las enormes esculturas creadas por Fernando Botero. Es uno de los lugares más visitados del centro de Medellín.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=comuna-13">
+                <div class="card shadow">
+                    <img src="https://medellin-tours.com/wp-content/uploads/2025/12/colorful-street-in-comuna-13-in-medellin.jpg" alt="Comuna 13">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Comuna 13</h2>
+                        <p class="card-text">La Comuna 13 es reconocida mundialmente por su transformación social, sus grafitis coloridos, artistas callejeros y escaleras eléctricas urbanas.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=parque-arvi">
+                <div class="card shadow">
+                    <img src="https://www.metrodemedellin.gov.co/hubfs/Metro%20arvi.webp" alt="Parque Arví">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Parque Arví</h2>
+                        <p class="card-text">El Parque Arví es una reserva natural ideal para caminar, hacer picnic y disfrutar de la naturaleza cerca de la ciudad.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=jardin-botanico">
+                <div class="card shadow">
+                    <img src="https://visitarmedellin.com/wp-content/uploads/2022/10/Portada-Jardin-Botanico.jpg" alt="Jardín Botánico">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Jardín Botánico</h2>
+                        <p class="card-text">El Jardín Botánico es un espacio verde perfecto para relajarse, conocer plantas exóticas y disfrutar de un ambiente tranquilo.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=parque-explora">
+                <div class="card shadow">
+                    <img src="https://www.triviantes.com/wp-content/uploads/2025/05/Arquitectura-del-Parque-Explora-1-800x600.jpg" alt="Parque Explora">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Parque Explora</h2>
+                        <p class="card-text">Parque Explora es un museo interactivo de ciencia y tecnología con actividades educativas, acuario y salas de experimentos.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=museo-antioquia">
+                <div class="card shadow">
+                    <img src="https://www.centrodemedellin.co/imagenes/imagenesPagina/Cont_52_Museo%20De%20Antioquia/museoaAntppal2.jpg" alt="Museo de Antioquia">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Museo de Antioquia</h2>
+                        <p class="card-text">Uno de los museos más importantes de Colombia, con muchas obras de Fernando Botero y exposiciones culturales e históricas.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=pies-descalzos">
+                <div class="card shadow">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Parque_Pies_Descalzos-Arenal-Medellin.JPG/1280px-Parque_Pies_Descalzos-Arenal-Medellin.JPG" alt="Parque de los Pies Descalzos">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Parque de los Pies Descalzos</h2>
+                        <p class="card-text">Un parque urbano diseñado para relajarse y conectarse con la naturaleza, con zonas de agua, arena y jardines.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=planetario">
+                <div class="card shadow">
+                    <img src="https://viajandox.com.co/uploads/Planetario%20de%20Medell%C3%ADn_1.jpg" alt="Planetario de Medellín">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Planetario de Medellín</h2>
+                        <p class="card-text">Lugar ideal para aprender sobre astronomía, planetas y el universo mediante experiencias interactivas y proyecciones espaciales.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=provenza">
+                <div class="card shadow">
+                    <img src="https://static.wixstatic.com/media/4116f5_b9d7bdca5d1d44ab98ffbb78b60e75d0~mv2.jpeg/v1/fill/w_980,h_551,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Entrada-provenza-medellin-poblado-night-time-provenza.jpeg" alt="Provenza">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Provenza</h2>
+                        <p class="card-text">Provenza es una zona moderna llena de restaurantes, cafés, bares y vida nocturna. Muy popular entre turistas.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=museo-castillo">
+                <div class="card shadow">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/3a/a6/75/el-castillo-museo-y-jardines.jpg?w=1200&h=-1&s=1" alt="Museo El Castillo">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Museo El Castillo</h2>
+                        <p class="card-text">Un elegante castillo estilo europeo rodeado de jardines, convertido actualmente en museo y espacio cultural.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4">
+            <a class="card-link" href="detalle.html?id=cerro-nutibara">
+                <div class="card shadow">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Nutibara.jpg" alt="Cerro Nutibara">
+                    <div class="card-overlay">Ver más →</div>
+                    <div class="card-body">
+                        <h2 class="card-title">Cerro Nutibara</h2>
+                        <p class="card-text">Uno de los mejores miradores de Medellín, perfecto para observar la ciudad y disfrutar de espacios verdes.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+    </div>
+</div>
+
+
+<footer>
+    <p>🌴 Página creada sobre sitios turísticos de Medellín - 2026</p>
+    <a href="admin.html" style="
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding: 9px 22px;
+        border-radius: 50px;
+        border: 2px solid rgba(255,255,255,0.5);
+        color: #fff;
+        font-family: 'Lato', sans-serif;
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        transition: background 0.2s;
+    " onmouseover="this.style.background='rgba(255,255,255,0.15)'"
+       onmouseout="this.style.background='transparent'">
+        ⚙️ Panel Admin
+    </a>
+</footer>
+
+
+</body>
+</html>
